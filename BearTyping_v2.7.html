@@ -64,10 +64,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 button.primary:hover:not(:disabled) {background:#315cac;border-color:transparent;}
 body.dark .primary {background:#426eb9;color:#fff;}
 .app-header {
-  max-width: 1520px; margin: 0 auto;
-  padding: 22px clamp(20px,4vw,72px); gap: 24px;
-  background: transparent; border: 0; 
+  max-width: none; margin: 0 auto;
+  padding: 22px max(clamp(20px,4vw,72px), calc((100vw - 1376px) / 2)); gap: 24px;
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(232, 238, 249, .72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  border: 0; border-bottom: 1px solid rgba(108,135,177,.13);
+  box-shadow: 0 4px 18px rgba(64,90,140,.045);
 }
+body.dark .app-header {background: rgba(30, 44, 62, .82); border-bottom-color: rgba(150,175,205,.15);}
 .brand {gap: 12px;}
 .bear-logo {width:54px;height:54px;border-radius:18px;border:2px solid rgba(255,255,255,.8);box-shadow:0 5px 16px rgba(57,84,129,.12);}
 .brand b {font-size:25px;letter-spacing:.055em;font-weight:600;color:var(--ink);}
